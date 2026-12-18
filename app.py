@@ -1,0 +1,40 @@
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+
+st.set_page_config(page_title="Healthcare Revenue Intelligence", page_icon="🏥", layout="wide")
+st.title("🏥 Healthcare Revenue Intelligence")
+st.caption("Claims denial patterns, payer performance and recovery prioritisation · Synthetic portfolio dataset")
+df = pd.read_csv("data/claims.csv")
+df["service_date"] = pd.to_datetime(df["service_date"], errors="coerce")
+for c in ["claim_amount", "denied_amount", "days_to_resolution"]:
+    df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
+st.sidebar.header("Explore claims")
+payers = st.sidebar.multiselect("Payer", sorted(df.payer.dropna().unique()), default=sorted(df.payer.dropna().unique()))
+departments = st.sidebar.multiselect("Department", sorted(df.department.dropna().unique()), default=sorted(df.department.dropna().unique()))
+statuses = st.sidebar.multiselect("Status", sorted(df.status.dropna().unique()), default=sorted(df.status.dropna().unique()))
+d = df[df.payer.isin(payers) & df.department.isin(departments) & df.status.isin(statuses)].copy()
+total = d.claim_amount.sum()
+denied = d.denied_amount.sum()
+a,b,c,e = st.columns(4)
+a.metric("Claims", f"{len(d):,}")
+b.metric("Submitted value", f"₹{total:,.0f}")
+c.metric("Denied value", f"₹{denied:,.0f}")
+e.metric("Denied value rate", f"{(denied/total*100 if total else 0):.1f}%")
+left,right=st.columns(2)
+with left:
+    payer=d.groupby("payer",as_index=False).denied_amount.sum().sort_values("denied_amount",ascending=False)
+    st.subheader("Denied value by payer")
+    st.plotly_chart(px.bar(payer,x="payer",y="denied_amount",color="payer",labels={"payer":"Payer","denied_amount":"Denied value"}),use_container_width=True)
+with right:
+    reason=d[d.denial_reason.notna() & (d.denial_reason!="")].groupby("denial_reason",as_index=False).denied_amount.sum().sort_values("denied_amount",ascending=False)
+    st.subheader("Denied value by reason")
+    st.plotly_chart(px.bar(reason,x="denied_amount",y="denial_reason",orientation="h",labels={"denial_reason":"Reason","denied_amount":"Denied value"}),use_container_width=True)
+st.subheader("Recovery review worklist")
+work=d[d.denied_amount>0].copy()
+work["priority_score"]=work.denied_amount*(1+work.days_to_resolution/60)
+work=work.sort_values("priority_score",ascending=False)
+st.caption("Priority score is an illustrative ranking heuristic (denied value × (1 + days to resolution / 60)), not a recovery probability.")
+st.dataframe(work[["claim_id","payer","department","denial_reason","denied_amount","days_to_resolution","priority_score"]],use_container_width=True,hide_index=True)
+st.download_button("Download filtered claims CSV",d.to_csv(index=False).encode(), "filtered_claims.csv","text/csv")
+st.info("All records are synthetic. No patient information is used. This is a portfolio analytics demonstration, not a billing or reimbursement decision system.")
