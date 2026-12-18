@@ -39,7 +39,7 @@ pie showData
  title Denied amount by payer
  "MetroCare" : 18175
  "Evergreen Plan" : 9375
- "Northstar Health" : 8700
+ "Northstar Health" : 6300
 ```
 
 ## Project structure
