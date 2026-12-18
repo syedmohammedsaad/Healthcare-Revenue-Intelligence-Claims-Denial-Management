@@ -61,3 +61,17 @@ All records are synthetic and created for portfolio demonstration. They do not r
 
 ## Tools
 Python, pandas, SQL, healthcare revenue-cycle KPIs.
+
+## Interactive Streamlit dashboard
+
+[![Deploy on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/deploy?repository=https%3A%2F%2Fgithub.com%2Fsyedmohammedsaad%2FHealthcare-Revenue-Intelligence-Claims-Denial-Management&branch=main&mainModule=app.py)
+
+The interactive dashboard is defined in `app.py`. To publish it, open the **Deploy on Streamlit** link, sign in to Streamlit Community Cloud with GitHub, select this repository, keep branch `main` and app file `app.py`, then deploy. Streamlit will provide the permanent public app URL after the deployment completes.
+
+**Live demo:** Pending first-time Streamlit Community Cloud deployment. The repository and app are ready; the live URL will be added here after Streamlit completes deployment.
+
+**Run locally**
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
