@@ -1,0 +1,21 @@
+claim_id,service_date,payer,department,claim_amount,denied_amount,denial_reason,status,days_to_resolution
+CLM1001,2026-01-03,Northstar Health,Emergency,1850,1850,Missing authorization,Denied,34
+CLM1002,2026-01-04,Northstar Health,Cardiology,4200,0,,Paid,12
+CLM1003,2026-01-05,MetroCare,Orthopedics,3100,3100,Medical necessity,Denied,48
+CLM1004,2026-01-06,MetroCare,Emergency,2250,1125,Coding error,Partial,27
+CLM1005,2026-01-07,Evergreen Plan,Oncology,6800,0,,Paid,18
+CLM1006,2026-01-08,Evergreen Plan,Cardiology,3900,3900,Missing documentation,Denied,41
+CLM1007,2026-01-09,Northstar Health,Orthopedics,2750,0,,Paid,15
+CLM1008,2026-01-10,MetroCare,Oncology,5100,5100,Eligibility issue,Denied,52
+CLM1009,2026-01-11,Evergreen Plan,Emergency,1950,975,Missing authorization,Partial,22
+CLM1010,2026-01-12,Northstar Health,Oncology,7200,0,,Paid,19
+CLM1011,2026-01-13,MetroCare,Cardiology,3600,3600,Coding error,Denied,38
+CLM1012,2026-01-14,Evergreen Plan,Orthopedics,2900,0,,Paid,14
+CLM1013,2026-01-15,Northstar Health,Emergency,2400,2400,Eligibility issue,Denied,45
+CLM1014,2026-01-16,MetroCare,Oncology,6300,3150,Medical necessity,Partial,31
+CLM1015,2026-01-17,Evergreen Plan,Cardiology,4500,4500,Missing documentation,Denied,56
+CLM1016,2026-01-18,Northstar Health,Orthopedics,3300,0,,Paid,11
+CLM1017,2026-01-19,MetroCare,Emergency,2100,2100,Missing authorization,Denied,43
+CLM1018,2026-01-20,Evergreen Plan,Oncology,5900,0,,Paid,16
+CLM1019,2026-01-21,Northstar Health,Cardiology,4100,2050,Coding error,Partial,29
+CLM1020,2026-01-22,MetroCare,Orthopedics,3050,0,,Paid,13
